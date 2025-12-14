@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>호주 6인 가족 여행 일정표</title>
+<style>
+    body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; background: white; min-height: 100vh; position: relative; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .slide { display: none; padding: 20px; padding-bottom: 80px; animation: fadeIn 0.5s; }
+    .slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    h1 { color: #0056b3; font-size: 24px; border-bottom: 2px solid #0056b3; padding-bottom: 10px; margin-top: 0; }
+    h2 { color: #333; font-size: 20px; background: #e3f2fd; padding: 10px; border-radius: 8px; margin-top: 0; }
+    .date-badge { display: inline-block; background: #ff9800; color: white; padding: 4px 8px; border-radius: 12px; font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+    
+    .summary-item { display: flex; align-items: center; margin-bottom: 12px; font-size: 15px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+    .summary-date { font-weight: bold; width: 60px; color: #0056b3; flex-shrink: 0; }
+    
+    .timeline-item { position: relative; padding-left: 20px; margin-bottom: 20px; border-left: 2px solid #ddd; }
+    .timeline-item::before { content: ''; position: absolute; left: -6px; top: 0; width: 10px; height: 10px; background: #0056b3; border-radius: 50%; }
+    .time { font-weight: bold; color: #666; font-size: 14px; }
+    .activity { font-size: 16px; font-weight: bold; margin: 4px 0; }
+    .details { font-size: 14px; color: #555; background: #fafafa; padding: 8px; border-radius: 6px; margin-top: 4px; }
+    .tag { display: inline-block; font-size: 12px; padding: 2px 6px; border-radius: 4px; margin-right: 4px; margin-top: 4px; }
+    .tag.transport { background: #e8f5e9; color: #2e7d32; }
+    .tag.food { background: #fff3e0; color: #ef6c00; }
+    
+    .nav-buttons { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; display: flex; background: white; border-top: 1px solid #ddd; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .nav-btn { flex: 1; padding: 15px; border: none; background: transparent; font-size: 16px; font-weight: bold; color: #0056b3; cursor: pointer; }
+    .nav-btn:disabled { color: #ccc; }
+    .page-indicator { position: absolute; top: 15px; right: 20px; font-size: 14px; color: #888; background: rgba(255,255,255,0.8); padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="slide active">
+        <div class="page-indicator">1 / 13</div>
+        <h1>✈️ 호주 6인 가족 여행<br><span style="font-size:16px; color:#555;">할머니, 부부, 아이셋의 행복한 추억 만들기</span></h1>
+        <p style="background:#fff3cd; padding:10px; border-radius:8px;">📅 <b>일정:</b> 2026.1.26(월) - 2.7(토)<br>👨‍👩‍👧‍👦 <b>인원:</b> 총 6명</p>
+        
+        <h3>🗓️ 일자별 요약</h3>
+        <div class="summary-item"><div class="summary-date">1/26</div><div>🛬 시드니 도착 & 불꽃놀이 (호주의 날)</div></div>
+        <div class="summary-item"><div class="summary-date">1/27</div><div>🏛️ 시티 투어 (도서관, 오페라, 페리)</div></div>
+        <div class="summary-item"><div class="summary-date">1/28</div><div>⛰️ 블루마운틴 & 동물원 (단독 투어)</div></div>
+        <div class="summary-item"><div class="summary-date">1/29</div><div>🏜️ 포트스테판 사막 & 돌고래 (단독 투어)</div></div>
+        <div class="summary-item"><div class="summary-date">1/30</div><div>🐨 타롱가 동물원 & 휴식</div></div>
+        <div class="summary-item"><div class="summary-date">1/31</div><div>🏖️ 주말 마켓 & 본다이 비치</div></div>
+        <div class="summary-item"><div class="summary-date">2/1</div><div>🛍️ 시내 쇼핑 & 하이드 파크</div></div>
+        <div class="summary-item"><div class="summary-date">2/2</div><div>☕ 자유 일정 & 짐 정리</div></div>
+        <div class="summary-item"><div class="summary-date">2/3</div><div>✈️ 골드코스트 이동 & 해변 물놀이</div></div>
+        <div class="summary-item"><div class="summary-date">2/4</div><div>🦘 커럼빈 야생동물 보호구역</div></div>
+        <div class="summary-item"><div class="summary-date">2/5</div><div>🛒 쇼핑 & 휴양 (퍼시픽 페어)</div></div>
+        <div class="summary-item"><div class="summary-date">2/6</div><div>🏙️ 브리즈번 이동 & 사우스 뱅크</div></div>
+        <div class="summary-item"><div class="summary-date">2/7</div><div>🛫 귀국 (브리즈번 공항)</div></div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">2 / 13</div>
+        <div class="date-badge">1일차 - 1/26 (월)</div>
+        <h2>🇦🇺 시드니 도착 & 호주의 날</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:05</div>
+            <div class="activity">시드니 공항 도착</div>
+            <div class="details">입국 수속 및 짐 찾기<br><span class="tag transport">🚐 공항 픽업 차량(예약 필수)</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">12:00</div>
+            <div class="activity">숙소 짐 보관 & 점심</div>
+            <div class="details">Ultimo 숙소 이동<br><span class="tag food">🍽️ Pancakes on the Rocks (폭립/팬케이크)</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">15:00</div>
+            <div class="activity">체크인 & 휴식</div>
+            <div class="details">장거리 비행 피로 풀기</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">19:00</div>
+            <div class="activity">호주의 날 불꽃놀이</div>
+            <div class="details">달링하버 인근 산책 및 관람<br><span class="tag transport">🚶 도보 이동</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">3 / 13</div>
+        <div class="date-badge">2일차 - 1/27 (화)</div>
+        <h2>⛴️ 시티 투어 & 보트 체험</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="activity">NSW 주립 도서관</div>
+            <div class="details">해리포터 분위기 도서관 체험<br><span class="tag transport">🚋 트램/도보</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">13:00</div>
+            <div class="activity">서큘러 키 & 오페라하우스</div>
+            <div class="details">외부 관람 및 기념 촬영<br><span class="tag food">🍽️ Gateway Sydney 푸드코트</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">15:00</div>
+            <div class="activity">맨리 비치 페리 탑승</div>
+            <div class="details">서큘러키 ↔ 맨리 왕복 (보트 체험)<br><span class="tag transport">⛴️ F1 페리</span><br><span class="tag food">🍽️ 피쉬 앤 칩스 간식</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">4 / 13</div>
+        <div class="date-badge">3일차 - 1/28 (수)</div>
+        <h2>⛰️ 블루마운틴 & 동물원</h2>
+        
+        <div class="timeline-item">
+            <div class="time">09:00</div>
+            <div class="activity">블루마운틴 투어 출발</div>
+            <div class="details">숙소 픽업 (단독 밴)<br><span class="tag transport">🚐 단독 투어 차량</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">11:00</div>
+            <div class="activity">시닉 월드 (Scenic World)</div>
+            <div class="details">궤도열차, 케이블카 탑승 (아이/할머니 추천)</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">14:00</div>
+            <div class="activity">에코 포인트 & 링컨스 락</div>
+            <div class="details">세 자매 봉 관람, 인생샷 촬영</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">16:00</div>
+            <div class="activity">페더데일 동물원</div>
+            <div class="details">코알라 터치, 캥거루 먹이주기<br><span class="tag food">🍽️ 저녁: 678 Sydney (한식 고기)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">5 / 13</div>
+        <div class="date-badge">4일차 - 1/29 (목)</div>
+        <h2>🏜️ 사막 & 돌고래 투어</h2>
+        
+        <div class="timeline-item">
+            <div class="time">08:00</div>
+            <div class="activity">포트스테판 투어 출발</div>
+            <div class="details">장거리 이동 (왕복 5-6시간)<br><span class="tag transport">🚐 단독 투어 차량</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">11:00</div>
+            <div class="activity">돌고래 크루즈</div>
+            <div class="details">야생 돌고래 관찰</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">13:00</div>
+            <div class="activity">모래썰매 체험</div>
+            <div class="details">사막에서 썰매 타기 (4WD 버스 이동)<br><span class="tag food">🍽️ 점심: 투어식 (비빔밥 등)</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">16:00</div>
+            <div class="activity">와이너리 & 귀환</div>
+            <div class="details">시음 및 복귀<br><span class="tag food">🍽️ 저녁: Mamak (말레이시아/나시고랭)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">6 / 13</div>
+        <div class="date-badge">5일차 - 1/30 (금)</div>
+        <h2>🐨 타롱가 동물원 & 휴식</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="activity">타롱가 동물원</div>
+            <div class="details">페리 타고 이동, 시드니 항구 뷰<br><span class="tag transport">⛴️ 페리 이동</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">15:00</div>
+            <div class="activity">숙소 복귀 및 휴식</div>
+            <div class="details">할머니와 아이들 체력 안배</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">18:00</div>
+            <div class="activity">가족 외식</div>
+            <div class="details"><span class="tag food">🍽️ The Star 뷔페 (다양한 메뉴)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">7 / 13</div>
+        <div class="date-badge">6일차 - 1/31 (토)</div>
+        <h2>🏖️ 주말 마켓 & 비치</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="activity">더 록스 주말 마켓</div>
+            <div class="details">아기자기한 소품 구경 및 간식<br><span class="tag transport">🚋 트램/우버</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">14:00</div>
+            <div class="activity">본다이 비치</div>
+            <div class="details">해변 구경 및 잔디밭 휴식<br><span class="tag transport">🚕 우버/버스</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">17:00</div>
+            <div class="activity">저녁 식사</div>
+            <div class="details"><span class="tag food">🍽️ Hurricane's Grill 본다이점 (폭립)</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">8 / 13</div>
+        <div class="date-badge">7일차 - 2/1 (일)</div>
+        <h2>🛍️ 시내 쇼핑 & 공원</h2>
+        
+        <div class="timeline-item">
+            <div class="time">11:00</div>
+            <div class="activity">QVB (퀸 빅토리아 빌딩)</div>
+            <div class="details">쇼핑몰 구경 및 피에르 가르뎅 동상</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">13:00</div>
+            <div class="activity">하이드 파크 산책</div>
+            <div class="details">도심 속 공원 휴식<br><span class="tag food">🍽️ 점심: 시청 인근 한식당 (단지 등)</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">15:00</div>
+            <div class="activity">패디스 마켓</div>
+            <div class="details">숙소 근처 기념품 쇼핑</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">9 / 13</div>
+        <div class="date-badge">8일차 - 2/2 (월)</div>
+        <h2>☕ 자유 일정 & 짐 정리</h2>
+        
+        <div class="timeline-item">
+            <div class="time">전일</div>
+            <div class="activity">자유 시간</div>
+            <div class="details">Ultimo 지역 카페 탐방, 부족한 쇼핑<br>다음날 이동을 위한 짐 정리</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">저녁</div>
+            <div class="activity">만찬</div>
+            <div class="details">현지 마트 장보기 & 숙소 식사</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">10 / 13</div>
+        <div class="date-badge">9일차 - 2/3 (화)</div>
+        <h2>✈️ 골드코스트 이동</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:15</div>
+            <div class="activity">시드니 출발 (JQ406)</div>
+            <div class="details">국내선 터미널 T2</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">10:35</div>
+            <div class="activity">골드코스트 도착</div>
+            <div class="details">숙소(Broadbeach) 이동 및 짐 보관<br><span class="tag transport">🚐 대형 택시 (Maxi Taxi)</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">14:00</div>
+            <div class="activity">브로드비치 해변</div>
+            <div class="details">물놀이 및 모래놀이</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">11 / 13</div>
+        <div class="date-badge">10일차 - 2/4 (수)</div>
+        <h2>🦘 야생동물 & 야시장</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="activity">커럼빈 야생동물 보호구역</div>
+            <div class="details">자연 친화적 동물원, 미니 기차<br><span class="tag transport">🚕 우버/버스</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">17:00</div>
+            <div class="activity">서퍼스 파라다이스</div>
+            <div class="details">해변 산책 및 야시장 구경<br><span class="tag transport">🚋 트램 이동</span></div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">12 / 13</div>
+        <div class="date-badge">11일차 - 2/5 (목)</div>
+        <h2>🛒 쇼핑 & 휴양</h2>
+        
+        <div class="timeline-item">
+            <div class="time">10:00</div>
+            <div class="activity">퍼시픽 페어 쇼핑센터</div>
+            <div class="details">브로드비치 인근 대형 쇼핑몰</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">15:00</div>
+            <div class="activity">물놀이</div>
+            <div class="details">숙소 수영장 또는 해변</div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="page-indicator">13 / 13</div>
+        <div class="date-badge">12일차 - 2/6~7 (금/토)</div>
+        <h2>🏙️ 브리즈번 & 귀국</h2>
+        
+        <div class="timeline-item">
+            <div class="time">2/6 10:00</div>
+            <div class="activity">브리즈번 이동</div>
+            <div class="details">차량 이동 (약 1시간 30분)<br><span class="tag transport">🚐 한인 택시 추천</span></div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">2/6 13:00</div>
+            <div class="activity">사우스 뱅크</div>
+            <div class="details">인공 해변, 시티 구경, 마지막 만찬</div>
+        </div>
+        <div class="timeline-item">
+            <div class="time">2/7 08:30</div>
+            <div class="activity">브리즈번 공항 이동</div>
+            <div class="details">11:20 출발 비행기 (JQ53)<br><span class="tag transport">🚕 택시/우버</span></div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()" id="prevBtn" disabled>이전</button>
+        <button class="nav-btn" onclick="nextSlide()" id="nextBtn">다음</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function showSlide(n) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[n].classList.add('active');
+        
+        prevBtn.disabled = n === 0;
+        nextBtn.disabled = n === slides.length - 1;
+        
+        window.scrollTo(0, 0);
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+</script>
+
+</body>
+</html>
